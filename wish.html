@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali</title>
+    <link rel="icon" href="https://img.freepik.com/free-vector/happy-diwali-creative-diya-design_1017-15671.jpg?semt=ais_hybrid&w=740&q=80">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="wish-page">
+    <!-- Canvas for Fireworks Animation -->
+    <canvas id="fireworksCanvas"></canvas>
+    
+    <!-- Animated Background -->
+    <div class="wish-background">
+        <div class="floating-diya fd-1"></div>
+        <div class="floating-diya fd-2"></div>
+        <div class="floating-diya fd-3"></div>
+        <div class="floating-diya fd-4"></div>
+        <div class="floating-lantern fl-1"></div>
+        <div class="floating-lantern fl-2"></div>
+        <div class="sparkle-rain">
+            <div class="rain-drop rd-1"></div>
+            <div class="rain-drop rd-2"></div>
+            <div class="rain-drop rd-3"></div>
+            <div class="rain-drop rd-4"></div>
+            <div class="rain-drop rd-5"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="wish-container">
+        <!-- Personalized Greeting Section -->
+        <section class="greeting-section">
+            <div class="greeting-content">
+                <h1 class="personal-greeting" id="personalGreeting">
+                    🪔 Happy Diwali, Friend! 🪔
+                </h1>
+                <p class="blessing-text" id="blessingText">
+                    May your life shine bright like these diyas and your heart glow with happiness!
+                </p>
+                <div class="personalized-message" id="personalizedMessage">
+                    <!-- Dynamic content based on user preferences -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Diya Lighting Section -->
+        <section class="diya-lighting-section">
+            <h2 class="section-title">🕯️ Light the Sacred Diyas 🕯️</h2>
+            <p class="instruction">Click each diya to light it up and spread the glow of prosperity!</p>
+            
+            <div class="diyas-container">
+                <div class="diya-item" data-lit="false" data-index="0">
+                    <div class="diya-base">🪔</div>
+                    <div class="diya-flame">🔥</div>
+                    <div class="diya-label">Wealth</div>
+                </div>
+                <div class="diya-item" data-lit="false" data-index="1">
+                    <div class="diya-base">🪔</div>
+                    <div class="diya-flame">🔥</div>
+                    <div class="diya-label">Health</div>
+                </div>
+                <div class="diya-item" data-lit="false" data-index="2">
+                    <div class="diya-base">🪔</div>
+                    <div class="diya-flame">🔥</div>
+                    <div class="diya-label">Happiness</div>
+                </div>
+                <div class="diya-item" data-lit="false" data-index="3">
+                    <div class="diya-base">🪔</div>
+                    <div class="diya-flame">🔥</div>
+                    <div class="diya-label">Peace</div>
+                </div>
+                <div class="diya-item" data-lit="false" data-index="4">
+                    <div class="diya-base">🪔</div>
+                    <div class="diya-flame">🔥</div>
+                    <div class="diya-label">Love</div>
+                </div>
+                <div class="diya-item" data-lit="false" data-index="5">
+                    <div class="diya-base">🪔</div>
+                    <div class="diya-flame">🔥</div>
+                    <div class="diya-label">Success</div>
+                </div>
+            </div>
+            
+            <div class="diya-progress">
+                <div class="progress-text">Diyas Lit: <span id="diyaCount">0</span>/6</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Claim Your Gift Section -->
+        <section class="claim-gift-section">
+            <h2 class="section-title">� Claim Your Diwali Gift! �</h2>
+            <p class="instruction">Click the mystery box to reveal your special Diwali surprise!</p>
+            
+            <div class="gift-container">
+                <div class="mystery-box" id="mysteryBox">
+                    <div class="box-top"></div>
+                    <div class="box-body">
+                        <span class="box-icon">🎁</span>
+                    </div>
+                    <div class="box-sparkles">
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">✨</span>
+                        <span class="sparkle">✨</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="claim-controls">
+                <button class="claim-btn" id="claimBtn">
+                    <span class="btn-icon">�</span>
+                    <span class="btn-text">Claim Your Gift!</span>
+                </button>
+                <div class="claims-counter">Claims remaining: <span id="claimsLeft">3</span></div>
+            </div>
+            
+            <div class="gift-display" id="giftDisplay">
+                <h3>Your Gifts:</h3>
+                <div class="gift-list" id="giftList"></div>
+            </div>
+        </section>
+
+      
+
+        <!-- Music and Ambience Controls -->
+        <section class="ambience-section">
+            <h3 class="section-title">🎵 Festival Ambience 🎵</h3>
+            <div class="music-controls">
+                <button class="music-btn" id="playMusic">
+                    <span class="music-icon">🎵</span>
+                    <span class="music-text">Play Festive Music</span>
+                </button>
+                <button class="sound-btn" id="toggleSounds">
+                    <span class="sound-icon">🔊</span>
+                    <span class="sound-text">Sound Effects: ON</span>
+                </button>
+                <div class="volume-control">
+                    <label for="volumeSlider">Volume:</label>
+                    <input type="range" id="volumeSlider" min="0" max="100" value="50">
+                </div>
+            </div>
+        </section>
+
+        <!-- Cracker Burst Activity -->
+        <section class="cracker-section">
+            <h2 class="section-title">🎆 Burst the Crackers! 🎆</h2>
+            <p class="instruction">Click on the crackers to burst them and celebrate! Watch the spectacular display!</p>
+            
+            <div class="crackers-container">
+                <div class="cracker-item" data-burst="false" data-type="rocket">
+                    <div class="cracker-icon">🚀</div>
+                    <div class="cracker-name">Rocket</div>
+                </div>
+                <div class="cracker-item" data-burst="false" data-type="sparkler">
+                    <div class="cracker-icon">✨</div>
+                    <div class="cracker-name">Sparkler</div>
+                </div>
+                <div class="cracker-item" data-burst="false" data-type="bomb">
+                    <div class="cracker-icon">💣</div>
+                    <div class="cracker-name">Atom Bomb</div>
+                </div>
+                <div class="cracker-item" data-burst="false" data-type="flower">
+                    <div class="cracker-icon">🌺</div>
+                    <div class="cracker-name">Flower Pot</div>
+                </div>
+                <div class="cracker-item" data-burst="false" data-type="chakri">
+                    <div class="cracker-icon">🎡</div>
+                    <div class="cracker-name">Chakri</div>
+                </div>
+                <div class="cracker-item" data-burst="false" data-type="rocket">
+                    <div class="cracker-icon">🎆</div>
+                    <div class="cracker-name">Sky Shot</div>
+                </div>
+            </div>
+            
+            <div class="cracker-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Crackers Burst:</span>
+                    <span class="stat-value" id="crackersBurst">0</span>/6
+                </div>
+                <button class="reset-btn" id="resetCrackers">🔄 Reset Crackers</button>
+            </div>
+        </section>
+
+        <!-- Rangoli Creator Activity -->
+        <section class="rangoli-section">
+            <h2 class="section-title">🎨 Create Your Rangoli 🎨</h2>
+            <p class="instruction">Choose colors and click on the grid to create your own beautiful Rangoli pattern!</p>
+            
+            <div class="color-palette">
+                <div class="palette-color" data-color="#FF6B6B" style="background: #FF6B6B;"></div>
+                <div class="palette-color" data-color="#FFD93D" style="background: #FFD93D;"></div>
+                <div class="palette-color" data-color="#6BCB77" style="background: #6BCB77;"></div>
+                <div class="palette-color" data-color="#4D96FF" style="background: #4D96FF;"></div>
+                <div class="palette-color" data-color="#9B59B6" style="background: #9B59B6;"></div>
+                <div class="palette-color" data-color="#FF69B4" style="background: #FF69B4;"></div>
+                <div class="palette-color" data-color="#FFA500" style="background: #FFA500;"></div>
+                <div class="palette-color selected" data-color="#FFFFFF" style="background: #FFFFFF; border: 2px solid #FFD700;"></div>
+            </div>
+            
+            <div class="rangoli-grid" id="rangoliGrid">
+                <!-- Grid will be generated by JavaScript -->
+            </div>
+            
+            <div class="rangoli-controls">
+                <button class="rangoli-btn" id="clearRangoli">🗑️ Clear</button>
+                <button class="rangoli-btn" id="saveRangoli">💾 Save Design</button>
+            </div>
+        </section>
+
+        <!-- Sweet Distribution Activity -->
+        <section class="sweet-section">
+            <h2 class="section-title">🍬 Distribute Sweets 🍬</h2>
+            <p class="instruction">Share the joy of Diwali by distributing sweets to your loved ones!</p>
+            
+            <div class="sweet-basket">
+                <div class="basket-icon">🧺</div>
+                <div class="sweet-count">Sweets Available: <span id="sweetCount">20</span></div>
+            </div>
+            
+            <div class="people-container">
+                <div class="person-card" data-received="0">
+                    <div class="person-icon">👨‍👩‍👧‍👦</div>
+                    <div class="person-name">Family</div>
+                    <div class="person-count">0 sweets</div>
+                    <button class="give-sweet-btn" data-person="family">Give Sweet 🍬</button>
+                </div>
+                <div class="person-card" data-received="0">
+                    <div class="person-icon">👫</div>
+                    <div class="person-name">Friends</div>
+                    <div class="person-count">0 sweets</div>
+                    <button class="give-sweet-btn" data-person="friends">Give Sweet 🍬</button>
+                </div>
+                <div class="person-card" data-received="0">
+                    <div class="person-icon">👴</div>
+                    <div class="person-name">Elders</div>
+                    <div class="person-count">0 sweets</div>
+                    <button class="give-sweet-btn" data-person="elders">Give Sweet 🍬</button>
+                </div>
+                <div class="person-card" data-received="0">
+                    <div class="person-icon">👶</div>
+                    <div class="person-name">Children</div>
+                    <div class="person-count">0 sweets</div>
+                    <button class="give-sweet-btn" data-person="children">Give Sweet 🍬</button>
+                </div>
+            </div>
+            
+            <div class="sweet-message" id="sweetMessage">
+                Share the sweetness of Diwali with everyone! ✨
+            </div>
+        </section>
+
+        <!-- Final Blessing Section -->
+        <section class="final-blessing">
+            <div class="blessing-content">
+                <h2 class="final-title">🌟 Final Blessings 🌟</h2>
+                <p class="final-text" id="finalBlessings">
+                    May your Diwali sparkle with love, laughter, and endless blessings.
+                    May every diya you light illuminate your path to success and happiness.
+                </p>
+                <div class="floating-blessings" id="floatingBlessings">
+                    <div class="blessing-particle">✨</div>
+                    <div class="blessing-particle">🌟</div>
+                    <div class="blessing-particle">💫</div>
+                    <div class="blessing-particle">⭐</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Elements Completion Celebration -->
+        <div class="completion-celebration" id="completionCelebration" style="display: none;">
+            <div class="celebration-content">
+                <h2>🎊 Congratulations! 🎊</h2>
+                <p>You've completed your Diwali journey!</p>
+                <div class="celebration-fireworks"></div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn back-btn" onclick="window.location.href='index.html'">
+                <span>← Back to Home</span>
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">Made with ❤️ by Alok Kumar and Aditya Kumar</p>
+            <div class="footer-sparkles">✨ May your Diwali be blessed with joy and prosperity! ✨</div>
+        </footer>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="backgroundMusic" loop>
+        <source src="happy_diwali.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    
+    <audio id="diyaSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmcfCz+Y3vbLdyYELIHH7dqOPQsYa7Lg85xSEwxJrd3su2EcBjiR1/LNeSsFJHfH8N2QQAoUXrPp66hVFApGnt/zv2YfCz+Y3vbLdyQFjfju4YJJNAEKVgcsHxE=" type="audio/wav">
+    </audio>
+    
+    <audio id="spinSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmcfCz+Y3vbLdyYELIHH7dqOPQsYa7Lg85xSEwxJrd3su2EcBjiR1/LNeSsFJHfH8N2QQAoUXrPp66hVFApGnt/zv2YfCz+Y3vbLdyQFjfju4YJJNAEKVgcsHxE=" type="audio/wav">
+    </audio>
+    
+    <audio id="celebrationSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmcfCz+Y3vbLdyYELIHH7dqOPQsYa7Lg85xSEwxJrd3su2EcBjiR1/LNeSsFJHfH8N2QQAoUXrPp66hVFApGnt/zv2YfCz+Y3vbLdyQFjfju4YJJNAEKVgcsHxE=" type="audio/wav">
+    </audio>
+
+    <audio id="crackerSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmcfCz+Y3vbLdyYELIHH7dqOPQsYa7Lg85xSEwxJrd3su2EcBjiR1/LNeSsFJHfH8N2QQAoUXrPp66hVFApGnt/zv2YfCz+Y3vbLdyQFjfju4YJJNAEKVgcsHxE=" type="audio/wav">
+    </audio>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

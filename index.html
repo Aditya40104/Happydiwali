@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diwali Celebration</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="https://img.freepik.com/free-vector/happy-diwali-creative-diya-design_1017-15671.jpg?semt=ais_hybrid&w=740&q=80">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="landing-page">
+    <!-- Animated Background Elements -->
+    <div class="background-animation">
+        <div class="diya diya-1"></div>
+        <div class="diya diya-2"></div>
+        <div class="diya diya-3"></div>
+        <div class="sparkle sparkle-1"></div>
+        <div class="sparkle sparkle-2"></div>
+        <div class="sparkle sparkle-3"></div>
+        <div class="rangoli"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <header class="welcome-section">
+            <h1 class="main-title">
+                <span class="title-glow">✨ Click. Celebrate. Shine. It's Diwali Time! ✨</span>
+            </h1>
+            <p class="subtitle">Enter your name to receive your personalized Diwali wish 🎁</p>
+        </header>
+
+        <!-- Interactive Name Entry Form -->
+        <div class="name-entry-section">
+            <div class="input-container">
+                <label for="userName" class="input-label">Your Beautiful Name:</label>
+                <input 
+                    type="text" 
+                    id="userName" 
+                    placeholder="Type your name here..." 
+                    class="name-input"
+                    maxlength="30"
+                >
+                <div class="input-underline"></div>
+            </div>
+
+            <!-- Additional Interactive Prompts -->
+            <div class="additional-prompts">
+                <div class="prompt-section">
+                    <label class="prompt-label">Choose your favorite Diwali color:</label>
+                    <div class="color-options">
+                        <button class="color-btn" data-color="gold" style="background: linear-gradient(45deg, #FFD700, #FFA500)">Gold</button>
+                        <button class="color-btn" data-color="purple" style="background: linear-gradient(45deg, #8A2BE2, #9370DB)">Purple</button>
+                        <button class="color-btn" data-color="red" style="background: linear-gradient(45deg, #FF4500, #DC143C)">Red</button>
+                        <button class="color-btn" data-color="blue" style="background: linear-gradient(45deg, #4169E1, #1E90FF)">Blue</button>
+                    </div>
+                </div>
+
+                <div class="prompt-section">
+                    <label class="prompt-label">What brings you the most joy during Diwali?</label>
+                    <div class="joy-options">
+                        <button class="joy-btn" data-joy="family">Family Time 👨‍👩‍👧‍👦</button>
+                        <button class="joy-btn" data-joy="sweets">Delicious Sweets 🍬</button>
+                        <button class="joy-btn" data-joy="lights">Beautiful Lights 🪔</button>
+                        <button class="joy-btn" data-joy="gifts">Exchanging Gifts 🎁</button>
+                    </div>
+                </div>
+
+                <div class="prompt-section">
+                    <label class="prompt-label">Choose your celebration style:</label>
+                    <div class="style-options">
+                        <button class="style-btn" data-style="traditional">Traditional 🕯️</button>
+                        <button class="style-btn" data-style="modern">Modern ✨</button>
+                        <button class="style-btn" data-style="eco">Eco-Friendly 🌱</button>
+                        <button class="style-btn" data-style="grand">Grand Celebration 🎆</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enhanced Action Buttons -->
+            <div class="action-buttons">
+                <button class="celebrate-btn" id="celebrateBtn">
+                    <span class="btn-text">🎉 Start My Diwali Journey 🎉</span>
+                    <div class="btn-sparkles"></div>
+                </button>
+                
+                
+            </div>
+
+            <!-- Interactive Greeting Preview -->
+            <div class="greeting-preview" id="greetingPreview">
+                <p class="preview-text">Your personalized greeting will appear here... ✨</p>
+            </div>
+        </div>
+
+        <!-- Fun Interactive Elements -->
+        <div class="interactive-elements">
+            <div class="diya-lighting">
+                <p class="instruction-text">Light a diya for good luck! 🪔</p>
+                <div class="interactive-diyas">
+                    <div class="interactive-diya" data-lit="false">🪔</div>
+                    <div class="interactive-diya" data-lit="false">🪔</div>
+                    <div class="interactive-diya" data-lit="false">🪔</div>
+                </div>
+            </div>
+
+            <!-- Mini Games Section -->
+            <div class="mini-games">
+                <h3 class="games-title">Quick Diwali Games!</h3>
+                
+                
+
+                <div class="game-card">
+                    <h4>🎊 Diwali Trivia</h4>
+                    <p>Test your Diwali knowledge!</p>
+                    <button class="game-btn" id="triviaGameBtn">Start Quiz</button>
+                    <div class="trivia-game" id="triviaGame" style="display: none;">
+                        <div class="question" id="triviaQuestion">Loading question...</div>
+                        <div class="trivia-options" id="triviaOptions"></div>
+                        <div class="trivia-score" id="triviaScore">Score: 0/0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">Made with ❤️ by Alok Kumar and Aditya Kumar</p>
+            <div class="footer-sparkles">✨ ⭐ ✨</div>
+        </footer>
+    </div>
+
+    <!-- Audio for interactions -->
+    <audio id="clickSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmcfCz+Y3vbLdyYELIHH7dqOPQsYa7Lg85xSEwxJrd3su2EcBjiR1/LNeSsFJHfH8N2QQAoUXrPp66hVFApGnt/zv2YfCz+Y3vbLdyQFjfju4YJJNAEKVgcsHxE=" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

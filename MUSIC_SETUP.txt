@@ -1,0 +1,39 @@
+🎵 HOW TO ADD BACKGROUND MUSIC 🎵
+
+OPTION 1: Use Your Own Music File
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Get any Diwali/festive music (MP3 format)
+2. Rename it to: happy_diwali.mp3
+3. Place it in the "diwali" folder (same location as index.html)
+4. Refresh the website
+5. Click "Play Festive Music" button
+
+OPTION 2: Download Free Diwali Music
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+You can download free music from:
+• YouTube (use converter)
+• Free music sites: 
+  - freesound.org
+  - bensound.com
+  - incompetech.com
+
+OPTION 3: Use Different Filename
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+If your music file has a different name:
+1. Open wish.html in a text editor
+2. Find line: <source src="happy_diwali.mp3" type="audio/mpeg">
+3. Replace "happy_diwali.mp3" with your filename
+4. Save and refresh
+
+TROUBLESHOOTING:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+• Browser may block autoplay - just click "Play" button
+• Make sure file is MP3 format
+• Check file is in correct folder
+• Try refreshing the page (Ctrl + F5)
+• Check browser console for errors (F12)
+
+The website works perfectly without music too!
+Sound effects will still work with built-in audio. 🎶
+
+Happy Diwali! 🪔✨
